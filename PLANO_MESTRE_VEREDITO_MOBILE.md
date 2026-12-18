@@ -3,7 +3,8 @@
 > **Plataforma Alvo:** 100% Mobile — Android & iOS (via Capacitor + WebGL2 / PixiJS v8)  
 > **Orientação:** Paisagem (Landscape) · **Meta:** 60 FPS estáveis sem superaquecer  
 > **Escopo Real:** **5 Atos (Biomas) × 5 Fases = 25 Fases Jogáveis** + Câmaras Secretas + 5 Finais  
-> **Duração Estimada:** 4h a 5h30 (campanha principal) · 7h+ (100% segredos + finais alternativos)
+> **Duração Estimada:** 4h a 5h30 (campanha principal) · 7h+ (100% segredos + finais alternativos)  
+> **Evolução Estratégica 2026 & Backlog Vivo:** Veja [VISAO_PREMIADA_E_DESAFIOS_2026.md](./VISAO_PREMIADA_E_DESAFIOS_2026.md) e [TASKS_ROADMAP.md](./TASKS_ROADMAP.md).
 
 ---
 

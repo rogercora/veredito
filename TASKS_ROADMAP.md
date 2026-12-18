@@ -1,6 +1,7 @@
 # VEREDITO (Mobile) — Quadro de Tasks & Sprints
 
-> Documento vivo de acompanhamento do projeto. Marcamos `[x]` conforme cada task é validada e testada no celular via Vercel.
+> Documento vivo de acompanhamento do projeto. Marcamos `[x]` conforme cada task é validada e testada no celular via Vercel.  
+> **Documento estratégico complementar:** [VISAO_PREMIADA_E_DESAFIOS_2026.md](./VISAO_PREMIADA_E_DESAFIOS_2026.md) (novos desafios, interações táteis, escopo cirúrgico e estratégia de premiação/mercado 2026).
 
 ---
 
@@ -17,55 +18,61 @@
 
 ## SPRINT 0 — Deploy Contínuo (GitHub + Vercel) & Teste Real no Celular
 - [x] Criar `.npmrc` com `legacy-peer-deps=true` para garantir build limpo na Vercel
-- [ ] Inicializar Git (`git init`), criar repositório no GitHub e fazer o primeiro `push`
+- [x] Inicializar Git (`git init`), criar repositório no GitHub e fazer o primeiro `push` (`rogercora/veredito`)
 - [ ] Conectar o repositório na **Vercel** (deploy automático a cada atualização)
 - [ ] Testar a URL HTTPS no celular em modo paisagem (verificar tamanho dos botões, sensibilidade do joystick, mira lenta do Raio, FPS e áudio)
 - [ ] **Micro-ajustes pós-teste mobile** (calibrar tamanho/posição dos controles touch e escala visual na tela real do celular)
 
 ---
 
-## SPRINT 1 — Sistemas de Campanha & Ato 1 Completo (*CUIDADO*: Fases 1-1 a 1-5)
-- [ ] **T1.1 — Sistema de Diálogos & Escolhas Morais:** Caixa editorial fiel à arte conceitual, escolhas com peso em `care / selfish / fear / courage` e reação imediata do Guardião
-- [ ] **T1.2 — Sistema de Save & Transição entre Fases:** Save automático de progresso, checkpoints dentro de cada fase e transição cinematográfica de saída → próxima tela
-- [ ] **T1.3 — Dano / Detecção de Drones & Respawn no Checkpoint:** Consequência real ao ser pego no cone de busca de um Sentinela ou cair em abismo
-- [ ] **T1.4 — Fase 1-2 (*O Eco das Ruas*):** Puzzles combinados de caixas, placas, plataformas espectrais e primeiro eco visual com `[Q]`
-- [ ] **T1.5 — Arte da NPC Lina + Fase 1-3 (*A Menina sob a Marquise*):** Gerar sprites da Lina no Nano Banana e criar o grande encontro moral (com reação especial se disparar Raio perto dela!)
-- [ ] **T1.6 — Fase 1-4 (*Avenida Partida*):** Wall-jump, Dash, Drones em patrulha e **1ª Relíquia da Origem** escondida
-- [ ] **T1.7 — Fase 1-5 (*Queda do Viaduto — Clímax do Ato 1*):** Destroços caindo para estilhaçar no ar com o Raio, câmera épica e transição para o Ato 2
+## SPRINT 1 — Sistemas de Campanha, Mecânica-Alma & Demo Vitrine do Ato 1 (*CUIDADO*)
+> **Meta Estratégica:** Fechar o Ato 1 inteiro como **Vertical Slice de Festival / Demo Gratuita** (nível vitrine para testes, publishers e eventos como BIG Festival).
+
+- [ ] **T1.1 — Sistema de Diálogos Minimalistas & Escolhas Morais:** Caixa editorial limpa fiel à arte conceitual, alinhamento em `care / selfish / fear / courage` e reação física/luminosa imediata do Guardião
+- [ ] **T1.2 — Mecânica-Alma: "Ancorar / Separar o Guardião":** Permitir deixar o Guardião preso em um ponto/relé para iluminar à distância ou manter porta aberta; ao se afastar, a escuridão fecha nas bordas, o áudio abafa e a **háptica simula batimento cardíaco**
+- [ ] **T1.3 — Sistema de Save, Checkpoints & Transições Cinematográficas:** Save automático offline (`localStorage` + Capacitor Preferences), checkpoints seguros dentro da fase e fade fluido de saída → próxima tela
+- [ ] **T1.4 — Dano, Detecção de Drones & Respawn Justo:** Consequência real ao cair no cone de busca de um Sentinela ou em abismo, com flash rápido e retorno sem frustração ao último checkpoint
+- [ ] **T1.5 — "Arqueologia do Clarão" + Fase 1-2 (*O Eco das Ruas*):** Evoluir o Pulso `[Q]` para projetar silhuetas translúcidas do último segundo antes da guerra (pistas visuais sem texto) + puzzles combinados de Ancorar Guardião, caixas e plataformas espectrais
+- [ ] **T1.6 — Arte da NPC Lina + Escolha Física com Custo na Fase 1-3 (*A Menina sob a Marquise*):** Gerar sprites da Lina no Nano Banana; salvar a Lina exige **sacrificar carga da própria lanterna/energia** (deixando o início da 1-4 mais escuro e tenso) + reação especial se disparar Raio perto dela
+- [ ] **T1.7 — Fase 1-4 (*Avenida Partida*):** Wall-jump, Dash, Drones em patrulha, **1ª Relíquia da Origem** e primeira introdução da interação tátil **"Limpar a Cinza"** com o dedo para revelar segredo pré-guerra
+- [ ] **T1.8 — Fase 1-5 (*Queda do Viaduto — Clímax do Ato 1*):** Set-piece dinâmico com destroços caindo para estilhaçar no ar com o Raio em bullet-time, câmera épica e gancho dramático para o Ato 2
+- [ ] **T1.9 — Revisão de Escopo Cirúrgico (15–18 vs. 25 fases):** Validar ritmo e duração do Ato 1 completo no celular para confirmar o tamanho ideal dos Atos 2 a 5 sem fases repetitivas
 
 ---
 
-## SPRINT 2 — Ato 2 Completo (*EGOÍSMO*: Fases 2-1 a 2-5)
+## SPRINT 2 — Ato 2 (*EGOÍSMO*) + Interações Táteis Avançadas & IA Ecológica
 - [ ] **T2.1 — Art Kit do Ato 2 (Nano Banana):** Céu âmbar/musgo, ruínas tomadas por vegetação, chão com musgo, props da floresta urbana, sprites de **Clara, Tomás e Jonas**
-- [ ] **T2.2 — Mecânica Nova: Condução Elétrica em Cadeia** (relés, cabos e água condutora) + Plataformas Móveis
-- [ ] **T2.3 — Fases 2-1 a 2-3:** Encontro com Clara & Tomás (reagindo à sua escolha com Lina!), jardins submersos e fase de dupla rota (puzzle superior vs. stealth inferior) + **2ª Relíquia**
-- [ ] **T2.4 — Fases 2-4 e 2-5:** Dilema moral de **Jonas** no depósito blindado + clímax dos portões e descida aos túneis
+- [ ] **T2.2 — Toque Direto no Guardião (Mobile-First):** Arrastar o Guardião diretamente com o dedo na cena para espiar cantos escuros, distrair drones com isca luminosa ou fechar circuitos partidos com o próprio corpo; toque rápido em objetos suspeitos para o Guardião investigar
+- [ ] **T2.3 — Condução Elétrica em Cadeia & IA Ecológica dos Drones:** Relés, cabos e água condutora + **Drones Adaptativos** (se o jogador destruiu muitos Sentinelas no Ato 1, surgem unidades blindadas frontais e patrulhas em dupla)
+- [ ] **T2.4 — Fases do Ato 2 (Clara & Tomás, Comportas e Dilema de Jonas):** Reação direta à escolha da Lina; dupla rota (puzzle superior vs. furtividade inferior); escolha moral de **Jonas** com custo real de alarme/risco + **2ª Relíquia da Origem** ("Limpar a Cinza") + Clímax de inundação elétrica descendo aos túneis
 
 ---
 
-## SPRINT 3 — Ato 3 Completo (*MEDO*: Fases 3-1 a 3-5)
+## SPRINT 3 — Ato 3 (*MEDO*: Túneis Subterrâneos)
 - [ ] **T3.1 — Art Kit do Ato 3 (Nano Banana):** Túneis de metrô abandonados, luzes vermelhas de emergência, vagões destruídos, laboratório pré-guerra e Sobreviventes do Túnel
-- [ ] **T3.2 — Mecânicas Novas: Escuridão Ativa + Furtividade em Sombras + Válvulas de Vapor**
-- [ ] **T3.3 — Fases 3-1 a 3-4:** Linha Morta, Vagões Silenciosos, Câmara Proibida (**3ª Relíquia** — revelação sobre o Guardião) e encontro tenso com os Sobreviventes
-- [ ] **T3.4 — Fase 3-5 (*Colapso dos Trilhos — Clímax*):** Fuga cinematográfica de alta adrenalina no escuro
+- [ ] **T3.2 — Escuridão Ativa, Furtividade em Sombras & Válvulas de Vapor:** Gameplay onde a luz do Guardião (carregada ou ancorada) é a única visão segura + cones térmicos de drones reforçados
+- [ ] **T3.3 — Fases do Ato 3 + Laboratório Proibido (**3ª Relíquia**):** Grande virada narrativa descobrindo que humanos tentaram capturar o núcleo do Guardião antes do Clarão + encontro tenso com sobreviventes em pânico
+- [ ] **T3.4 — Clímax (*Apagão e Colapso dos Trilhos*):** Fuga cinematográfica onde parte do túnel só se ilumina no instante dos seus disparos elétricos ou faíscas dos trilhos
 
 ---
 
-## SPRINT 4 — Ato 4 Completo (*CORAGEM*: Fases 4-1 a 4-5)
+## SPRINT 4 — Ato 4 (*CORAGEM*: A Grande Ponte em Colapso)
 - [ ] **T4.1 — Art Kit do Ato 4 (Nano Banana):** Grande ponte de aço sob tempestade azul e relâmpagos dourados, cabos gigantes, torre metálica
-- [ ] **T4.2 — Mecânica Nova: Rajadas de Vento Dinâmicas** (empurram saltos; agachar ancora; chuva inclinada)
-- [ ] **T4.3 — Fases 4-1 a 4-5:** Escalada vertical, Pilar da Fita Amarela (**4ª Relíquia**), retorno emocional de **Lina & Tomás** e travessia final da ponte
+- [ ] **T4.2 — Rajadas de Vento Dinâmicas:** Vento lateral físico altera saltos (o cachecol terracota e a chuva inclinada avisam direção/intensidade; agachar ancora o personagem)
+- [ ] **T4.3 — Fases do Ato 4 + Retorno de Lina & Tomás:** Escalada vertical, **4ª Relíquia**, recompensa emocional física de quem você salvou com custo no Ato 1 e travessia épica do **Último Vão**
 
 ---
 
-## SPRINT 5 — Ato 5 Completo (*VEREDITO*: Fases 5-1 a 5-5) & 5 Finais
+## SPRINT 5 — Ato 5 (*VEREDITO*: Santuário da Terra) & Os 5 Finais
 - [ ] **T5.1 — Art Kit do Ato 5 (Nano Banana):** Santuário em mármore branco rachado, espelho d'água infinito, monolitos e partículas douradas subindo
-- [ ] **T5.2 — Fases 5-1 a 5-5:** Projeções luminosas de todas as suas escolhas, Puzzle de Sintonia, Câmara da Origem (**5ª Relíquia**) e Altar do Veredito
-- [ ] **T5.3 — Os 5 Finais & Seleção de Atos:** *Extermínio*, *Quarentena*, *Cura*, *Sacrifício* e Final Secreto *Sintonia* + Linha do Tempo pós-jogo
+- [ ] **T5.2 — Espelho das Escolhas & Câmara da Origem (**5ª Relíquia**):** Projeções vivas de cada consequência dos Atos 1–4 + puzzle harmônico final sem violência
+- [ ] **T5.3 — Os 5 Finais & Linha do Tempo:** *Extermínio*, *Quarentena*, *Cura*, *Sacrifício* e Final Secreto *Sintonia* + Seleção de Atos pós-jogo
+- [ ] **T5.4 — Cartão Compartilhável do Veredito (Viral Loop):** Gerador em 1 toque de pôster minimalista elegante com alinhamento moral, sobreviventes e final alcançado pronto para WhatsApp/Instagram/TikTok
 
 ---
 
-## SPRINT 6 — Polish de Estúdio & Empacotamento Nativo Mobile (Capacitor)
-- [ ] **T6.1 — Art & Juice Polish Pass:** Poeira de passos/aterrissagem, plataformas suspensas pintadas, portões pintados, balanceamento fino de dificuldade
-- [ ] **T6.2 — Performance 60 FPS & Bateria:** Auto-quality manager por FPS real, compressão WebP de sprites, pré-carregamento por Ato
-- [ ] **T6.3 — Capacitor Android (APK/AAB) & iOS (Xcode):** Lock landscape nativo, fullscreen imersivo, Haptics nativos, ícone do app e Splash Screen animada
+## SPRINT 6 — Polish de Estúdio, Passe Autoral & Lançamento (Mobile + Ponte Steam)
+- [ ] **T6.1 — Art & Juice Polish Pass:** Poeira de passos/aterrissagem, plataformas e portões pintados, háptica narrativa refinada e balanceamento fino da curva de dificuldade
+- [ ] **T6.2 — Performance 60 FPS & Bateria:** Auto-quality manager por FPS real, compressão WebP de sprites, pré-carregamento assíncrono por Ato
+- [ ] **T6.3 — Plano de Arte 100% Autoral & Áudio de Cinema (Elegibilidade a Prêmios):** Substituição/finalização dos assets de prototipagem por arte humana autoral consistente + gravação de trilha minimalista e foley detalhado para submissão sem restrições em festivais (BIG Festival, Apple Design Awards, IGF, Google Play Indie)
+- [ ] **T6.4 — Capacitor Android (APK/AAB) & iOS (Xcode) + Ponte PC/Steam:** Lock landscape nativo, fullscreen imersivo, Haptics nativos, ícone/Splash Screen; empacotamento opcional desktop (Tauri/Electron) para usar Steam/YouTubers como motor de descoberta; modelo **Ato 1 Grátis + Desbloqueio Único** (zero anúncios)
