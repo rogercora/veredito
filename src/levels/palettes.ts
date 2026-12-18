@@ -1,0 +1,136 @@
+export interface ActPalette {
+  act: 1 | 2 | 3 | 4 | 5;
+  name: string;
+  skyTop: number;
+  skyMid: number;
+  skyHorizon: number;
+  farLayer: number;
+  midLayer: number;
+  nearLayer: number;
+  groundTop: number;
+  groundBody: number;
+  foreground: number;
+  rimColor: number;
+  warmAccent: number;
+  cyanAccent: number;
+  fogColor: number;
+  fogAlpha: number;
+  godRayColor: number;
+  godRayAlpha: number;
+  ambientDarkness: number;
+  particleColor: number;
+}
+
+export const ACT_PALETTES: Record<1 | 2 | 3 | 4 | 5, ActPalette> = {
+  1: {
+    act: 1,
+    name: 'Cuidado',
+    skyTop: 0x070c12,
+    skyMid: 0x13222d,
+    skyHorizon: 0x2c424e,
+    farLayer: 0x101c24,
+    midLayer: 0x182834,
+    nearLayer: 0x203442,
+    groundTop: 0x2c3f4d,
+    groundBody: 0x0c131a,
+    foreground: 0x04070a,
+    rimColor: 0x9beeff,
+    warmAccent: 0xf4c97a,
+    cyanAccent: 0x7ee8fa,
+    fogColor: 0x8fb5c4,
+    fogAlpha: 0.14,
+    godRayColor: 0xebd7a7,
+    godRayAlpha: 0.16,
+    ambientDarkness: 0.42,
+    particleColor: 0xd4e6ee,
+  },
+  2: {
+    act: 2,
+    name: 'Egoísmo',
+    skyTop: 0x07110d,
+    skyMid: 0x12261c,
+    skyHorizon: 0x394b31,
+    farLayer: 0x0c1a13,
+    midLayer: 0x14281e,
+    nearLayer: 0x1d3729,
+    groundTop: 0x34523d,
+    groundBody: 0x0e1a13,
+    foreground: 0x040805,
+    rimColor: 0xf0c26b,
+    warmAccent: 0xf0b85b,
+    cyanAccent: 0x8be8cb,
+    fogColor: 0xc6a662,
+    fogAlpha: 0.12,
+    godRayColor: 0xebbf68,
+    godRayAlpha: 0.15,
+    ambientDarkness: 0.36,
+    particleColor: 0xf3d48c,
+  },
+  3: {
+    act: 3,
+    name: 'Medo',
+    skyTop: 0x0b0506,
+    skyMid: 0x1c0b0c,
+    skyHorizon: 0x3f1814,
+    farLayer: 0x140809,
+    midLayer: 0x220d0e,
+    nearLayer: 0x2e1313,
+    groundTop: 0x4b2420,
+    groundBody: 0x130708,
+    foreground: 0x040202,
+    rimColor: 0xf2875e,
+    warmAccent: 0xef7d57,
+    cyanAccent: 0x7ee8fa,
+    fogColor: 0xd96b34,
+    fogAlpha: 0.11,
+    godRayColor: 0xeb7642,
+    godRayAlpha: 0.1,
+    ambientDarkness: 0.62,
+    particleColor: 0xff9a62,
+  },
+  4: {
+    act: 4,
+    name: 'Coragem',
+    skyTop: 0x050914,
+    skyMid: 0x0d1b33,
+    skyHorizon: 0x2c4366,
+    farLayer: 0x081123,
+    midLayer: 0x0f1f3a,
+    nearLayer: 0x162b4d,
+    groundTop: 0x314b73,
+    groundBody: 0x091120,
+    foreground: 0x03050b,
+    rimColor: 0xf8cf76,
+    warmAccent: 0xf6c453,
+    cyanAccent: 0x82d7ff,
+    fogColor: 0x87a8d4,
+    fogAlpha: 0.13,
+    godRayColor: 0xf8cf76,
+    godRayAlpha: 0.14,
+    ambientDarkness: 0.44,
+    particleColor: 0xd0e4ff,
+  },
+  5: {
+    act: 5,
+    name: 'Veredito',
+    skyTop: 0x181820,
+    skyMid: 0x2d2c36,
+    skyHorizon: 0x8e8673,
+    farLayer: 0x24232c,
+    midLayer: 0x373540,
+    nearLayer: 0x4c4952,
+    groundTop: 0xc6beb0,
+    groundBody: 0x29282e,
+    foreground: 0x111115,
+    rimColor: 0xffe69c,
+    warmAccent: 0xffe38f,
+    cyanAccent: 0xbaf5ff,
+    fogColor: 0xffe096,
+    fogAlpha: 0.16,
+    godRayColor: 0xffecb3,
+    godRayAlpha: 0.2,
+    ambientDarkness: 0.18,
+    particleColor: 0xfff0c2,
+  },
+};
+
