@@ -5,6 +5,16 @@
 
 ---
 
+## Ponto de Retomada (Próxima Sessão)
+- **Status atual (no ar em `https://vereditosurvivor.vercel.app/`):** Sprint 0 validado no celular (joystick flutuante corrigido, viewport `100dvh`, contraste figura-fundo ajustado) + `T1.1` (Diálogos & Escolhas Morais) + `T1.2` (Ancorar / Separar o Guardião) concluídos e testados.
+- **Próximo passo imediato:** **`T1.3` — Sistema de Save Offline (`localStorage` / Capacitor-ready), Checkpoints & Transições Cinematográficas** ("Continuar Jornada" / "Nova Jornada" na tela inicial).
+- **Fila imediata após `T1.3`:**
+  - **`T1.4`** — Dano real dos Drones Sentinelas, abismo e Respawn justo no último checkpoint.
+  - **`T1.5`** — *"Arqueologia do Clarão"* no Pulso `[Q]` + **Fase `1-2` (*O Eco das Ruas*)**, trazendo o primeiro puzzle desenhado especificamente para exigir *Ancorar o Guardião*.
+- **Acordos mantidos:** 1 task por vez com aprovação prévia; banco de dados zero (100% offline local); escopo cirúrgico de 15–18 fases (8–14 min/fase, ~3h30–4h30 total); redesenho definitivo dos gráficos após consolidar a jogabilidade; GIF de gameplay (`docs/gameplay.gif`) aguardando clipe curto (8–12s) gravado pelo Roger.
+
+---
+
 ## Concluído (Fundação + Vertical Slice Visual)
 - [x] Arquitetura TypeScript modular (`engine/`, `physics/`, `entities/`, `render/`, `audio/`, `input/`, `levels/`, `ui/`, `mobile/`)
 - [x] Engine WebGL2 em **PixiJS v8** + Câmera Cinematográfica centrada (zoom, pan *Look-At*, trauma shake, letterbox)
@@ -22,8 +32,8 @@
 - [x] Conectar o repositório na **Vercel** (deploy automático a cada atualização)
 - [x] Vitrine Open Source no GitHub (`README.md` com botão Jogar Agora, `LICENSE` dupla e `CONTRIBUTING.md`)
 - [ ] Gravar clipe curto (8–12s) de gameplay e converter em GIF (`docs/gameplay.gif`) para o topo do `README.md`
-- [ ] Testar a URL HTTPS no celular em modo paisagem (verificar tamanho dos botões, sensibilidade do joystick, mira lenta do Raio, FPS e áudio)
-- [ ] **Micro-ajustes pós-teste mobile** (calibrar tamanho/posição dos controles touch e escala visual na tela real do celular)
+- [x] Testar a URL HTTPS no celular em modo paisagem (verificar tamanho dos botões, sensibilidade do joystick, mira lenta do Raio, FPS e áudio)
+- [x] **Micro-ajustes pós-teste mobile** (joystick flutuante estilo PUBG Mobile corrigido com pointer isolation + `touch-action: none` + `100dvh` + ajuste de contraste figura-fundo)
 
 ---
 
