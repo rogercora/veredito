@@ -8,7 +8,7 @@
 
 <br />
 
-<a href="https://veredito.vercel.app">
+<a href="https://vereditosurvivor.vercel.app/">
   <img src="https://img.shields.io/badge/%E2%96%B6%20JOGAR%20AGORA-Web%20%26%20Mobile-00b8d9?style=for-the-badge&logo=vercel&logoColor=white" alt="Jogar VEREDITO agora na Web e Mobile" />
 </a>
 
