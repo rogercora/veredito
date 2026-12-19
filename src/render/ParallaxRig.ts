@@ -57,6 +57,7 @@ export class ParallaxRig {
   private farRuinsTile: TilingSprite | null = null;
   private midRuinsTile: TilingSprite | null = null;
   private mistSprite!: Sprite;
+  private depthVeilSprite!: Sprite;
   private godRaysContainer = new Container();
   private fogContainer = new Container();
 
@@ -89,6 +90,7 @@ export class ParallaxRig {
     this.skySprite.height = viewH + 140;
     this.skySprite.x = -130;
     this.skySprite.y = -70;
+    this.skySprite.tint = 0x7c90a0;
     this.container.addChild(this.skySprite);
 
     // Relâmpagos distantes ocasionais
@@ -107,8 +109,8 @@ export class ParallaxRig {
       farTile.x = -200;
       farTile.y = level.groundY - 375;
       farTile.tileScale.set(0.86, 0.86);
-      farTile.tint = 0x5d7a8c;
-      farTile.alpha = 0.52;
+      farTile.tint = 0x425868;
+      farTile.alpha = 0.44;
       this.farRuinsTile = farTile;
       this.container.addChild(farTile);
     }
@@ -137,7 +139,7 @@ export class ParallaxRig {
       sp.height = viewH + 280;
       sp.rotation = 0.36;
       sp.blendMode = 'add';
-      const baseAlpha = palette.godRayAlpha * (0.7 + (i % 3) * 0.2);
+      const baseAlpha = palette.godRayAlpha * 0.58 * (0.7 + (i % 3) * 0.2);
       sp.alpha = baseAlpha;
       this.godRaysContainer.addChild(sp);
       this.raySprites.push({ sp, phase: i * 1.4, baseAlpha });
@@ -154,11 +156,24 @@ export class ParallaxRig {
       midTile.x = -200;
       midTile.y = level.groundY - 365;
       midTile.tileScale.set(1.06, 1.06);
-      midTile.tint = 0xd8e4ea;
-      midTile.alpha = 0.94;
+      midTile.tint = 0x7b8f9c;
+      midTile.alpha = 0.78;
       this.midRuinsTile = midTile;
       this.container.addChild(midTile);
     }
+
+    // Véu sutil de profundidade para separar fundo decorativo do plano jogável
+    const veilTex = createVerticalGradientTexture(4, 256, [
+      [0, 'rgba(9, 15, 22, 0.16)'],
+      [0.55, 'rgba(11, 18, 27, 0.32)'],
+      [1, 'rgba(9, 15, 22, 0.22)'],
+    ]);
+    this.depthVeilSprite = new Sprite(veilTex);
+    this.depthVeilSprite.x = -200;
+    this.depthVeilSprite.y = -70;
+    this.depthVeilSprite.width = viewW + 400;
+    this.depthVeilSprite.height = viewH + 140;
+    this.container.addChild(this.depthVeilSprite);
 
     // 4. Neblina rasteira difusa animada na base das ruínas (parallax 0.55x)
     const fogTex = createRadialGlowTexture(256, [
@@ -187,6 +202,8 @@ export class ParallaxRig {
 
     this.mistSprite.width = viewW + 400;
     this.mistSprite.height = viewH * 0.72;
+    this.depthVeilSprite.width = viewW + 400;
+    this.depthVeilSprite.height = viewH + 140;
 
     // Relâmpagos distantes atrás das nuvens
     const lg = this.lightningGfx;
@@ -194,7 +211,7 @@ export class ParallaxRig {
     const flash = Math.sin(time * 1.15) > 0.974 && Math.sin(time * 29) > 0.25;
     if (flash) {
       lg.rect(0, 0, viewW, viewH * 0.65);
-      lg.fill({ color: 0xc8ebff, alpha: 0.14 });
+      lg.fill({ color: 0xc8ebff, alpha: 0.08 });
       let lx = viewW * (0.28 + 0.44 * hash01(Math.floor(time * 2)));
       let ly = 0;
       lg.moveTo(lx, ly);

@@ -70,7 +70,8 @@ export class WorldRenderer {
         const targetH = this.getPropTargetHeight(prop.kind) * (prop.scale ?? 1);
         const s = targetH / Math.max(1, tex.height);
         sp.scale.set(prop.flip ? -s : s, s);
-        sp.tint = 0xe4eef4;
+        sp.tint = 0x8c9da8;
+        sp.alpha = 0.86;
         this.propsLayer.addChild(sp);
       }
     }
@@ -89,6 +90,7 @@ export class WorldRenderer {
         tile.x = p.x;
         tile.y = p.y - 24; // Alinha a superfície pisável do asfalto com o collider p.y!
         tile.tileScale.set(tileScale, tileScale);
+        tile.tint = 0xc4d0d8;
         this.groundLayer.addChild(tile);
       } else if (p.kind === 'beam') {
         fallbackGfx.roundRect(p.x, p.y, p.w, p.h, 3);

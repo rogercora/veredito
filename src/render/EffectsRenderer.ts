@@ -289,7 +289,7 @@ export class EffectsRenderer {
 
     if (player.aimingBolt && aimPreview) {
       const hand = player.handPosition;
-      this.drawJaggedBolt(v, guardian.x, guardian.y, hand.x, hand.y, time * 18, 0x7ee8fa, 2.2, 0.85, 10);
+      this.drawJaggedBolt(v, guardian.x, guardian.y, hand.x, hand.y, time * 18, 0x7ee8fa, 2.0, 0.72, 6.5);
 
       const dx = aimPreview.endX - hand.x;
       const dy = aimPreview.endY - hand.y;
@@ -311,8 +311,8 @@ export class EffectsRenderer {
 
     for (const arc of arcs) {
       const a = Math.max(0, arc.life / arc.maxLife);
-      this.drawJaggedBolt(v, arc.x1, arc.y1, arc.x2, arc.y2, arc.seed + time * 30, arc.color, arc.width * 2.4, a * 0.38, 16);
-      this.drawJaggedBolt(v, arc.x1, arc.y1, arc.x2, arc.y2, arc.seed + time * 30, 0xffffff, arc.width, a * 0.95, 12);
+      this.drawJaggedBolt(v, arc.x1, arc.y1, arc.x2, arc.y2, arc.seed + time * 30, arc.color, arc.width * 2.2, a * 0.28, 11);
+      this.drawJaggedBolt(v, arc.x1, arc.y1, arc.x2, arc.y2, arc.seed + time * 30, 0xffffff, arc.width, a * 0.95, 8);
     }
 
     for (const pw of waves) {

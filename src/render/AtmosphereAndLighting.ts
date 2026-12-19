@@ -47,8 +47,8 @@ export class AtmosphereAndLighting {
   }
 
   async build(worldWidth: number, groundY: number, palette: ActPalette): Promise<void> {
-    // Mantém escuridão equilibrada para valorizar a pintura rica do Art Kit!
-    this.ambientDarkness = Math.min(0.28, palette.ambientDarkness);
+    // Hierarquia figura-fundo: escurece levemente o ambiente para destacar lanterna, Guardião e poderes
+    this.ambientDarkness = 0.44;
 
     for (const p of this.particles) p.sprite.destroy();
     this.particles = [];
@@ -61,7 +61,7 @@ export class AtmosphereAndLighting {
       [1, 'rgba(255, 255, 255, 0)'],
     ]);
 
-    for (let i = 0; i < 52; i++) {
+    for (let i = 0; i < 28; i++) {
       const isBokeh = i % 5 === 0;
       const sp = new Sprite(bokehTex);
       sp.anchor.set(0.5);
@@ -81,7 +81,7 @@ export class AtmosphereAndLighting {
         y: py,
         vx: -10 - Math.random() * 18,
         vy: isBokeh ? -4 + Math.random() * 8 : 9 + Math.random() * 15,
-        baseAlpha: isBokeh ? 0.18 + Math.random() * 0.14 : 0.28 + Math.random() * 0.34,
+        baseAlpha: isBokeh ? 0.11 + Math.random() * 0.09 : 0.18 + Math.random() * 0.2,
         phase: Math.random() * Math.PI * 2,
       });
     }
@@ -93,8 +93,8 @@ export class AtmosphereAndLighting {
       tryLoadCustomTexture('/assets/art/act1/processed/fg_branch.png'),
     ]);
 
-    for (let i = 0; i < 9; i++) {
-      const fx = 280 + i * 640;
+    for (let i = 0; i < 6; i++) {
+      const fx = 360 + i * 780;
       const mod = i % 3;
       if (mod === 0 && cablesTex) {
         const sp = new Sprite(cablesTex);
@@ -102,7 +102,7 @@ export class AtmosphereAndLighting {
         sp.y = -20;
         sp.scale.set(0.95);
         sp.tint = 0x26323d;
-        sp.alpha = 0.85;
+        sp.alpha = 0.56;
         this.foregroundFrame.addChild(sp);
       } else if (mod === 1 && branchTex) {
         const sp = new Sprite(branchTex);
@@ -110,7 +110,7 @@ export class AtmosphereAndLighting {
         sp.y = -15;
         sp.scale.set(0.85);
         sp.tint = 0x232d36;
-        sp.alpha = 0.82;
+        sp.alpha = 0.52;
         this.foregroundFrame.addChild(sp);
       } else if (beamTex) {
         const sp = new Sprite(beamTex);
@@ -118,7 +118,7 @@ export class AtmosphereAndLighting {
         sp.y = groundY + 12;
         sp.scale.set(0.88);
         sp.tint = 0x202932;
-        sp.alpha = 0.88;
+        sp.alpha = 0.58;
         this.foregroundFrame.addChild(sp);
       }
     }
@@ -184,8 +184,8 @@ export class AtmosphereAndLighting {
       lctx.fill();
     };
 
-    cutLight(guardian.x, guardian.y, 350, 0.96);
-    cutLight(player.x, player.y - 36, 240, 0.94);
+    cutLight(guardian.x, guardian.y, 325, 0.96);
+    cutLight(player.x, player.y - 36, 260, 0.97);
 
     for (const sw of switches) {
       if (sw.activated) cutLight(sw.x, sw.y - 48, 195, 0.92);
