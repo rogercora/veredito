@@ -45,6 +45,10 @@ export type GameEventMap = {
     scene: DialogueSceneDef;
   };
   'dialogue:close': void;
+  'guardian:anchor': {
+    anchored: boolean;
+    separation: number;
+  };
   'morality:update': {
     summary: string;
     dominant: MoralAxis | 'balanced';

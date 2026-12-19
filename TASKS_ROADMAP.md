@@ -31,7 +31,7 @@
 > **Meta Estratégica:** Fechar o Ato 1 inteiro como **Vertical Slice de Festival / Demo Gratuita** (nível vitrine para testes, publishers e eventos como BIG Festival).
 
 - [x] **T1.1 — Sistema de Diálogos Minimalistas & Escolhas Morais:** Caixa editorial limpa fiel à arte conceitual, alinhamento em `care / selfish / fear / courage` e reação física/luminosa imediata do Guardião
-- [ ] **T1.2 — Mecânica-Alma: "Ancorar / Separar o Guardião":** Permitir deixar o Guardião preso em um ponto/relé para iluminar à distância ou manter porta aberta; ao se afastar, a escuridão fecha nas bordas, o áudio abafa e a **háptica simula batimento cardíaco**
+- [x] **T1.2 — Mecânica-Alma: "Ancorar / Separar o Guardião":** Permitir deixar o Guardião preso em um ponto/relé para iluminar à distância ou manter porta aberta; ao se afastar, a escuridão fecha nas bordas, o áudio abafa e a **háptica simula batimento cardíaco**
 - [ ] **T1.3 — Sistema de Save, Checkpoints & Transições Cinematográficas:** Save automático offline (`localStorage` + Capacitor Preferences), checkpoints seguros dentro da fase e fade fluido de saída → próxima tela
 - [ ] **T1.4 — Dano, Detecção de Drones & Respawn Justo:** Consequência real ao cair no cone de busca de um Sentinela ou em abismo, com flash rápido e retorno sem frustração ao último checkpoint
 - [ ] **T1.5 — "Arqueologia do Clarão" + Fase 1-2 (*O Eco das Ruas*):** Evoluir o Pulso `[Q]` para projetar silhuetas translúcidas do último segundo antes da guerra (pistas visuais sem texto) + puzzles combinados de Ancorar Guardião, caixas e plataformas espectrais

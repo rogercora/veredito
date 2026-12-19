@@ -25,6 +25,7 @@ export default function App() {
   const [memoryModal, setMemoryModal] = useState<MemoryModalData | null>(null);
   const [activeDialogue, setActiveDialogue] = useState<DialogueSceneDef | null>(null);
   const [moralitySummary, setMoralitySummary] = useState('O Guardião observa em equilíbrio');
+  const [guardianAnchored, setGuardianAnchored] = useState(false);
   const [journalOpen, setJournalOpen] = useState(false);
   const [paused, setPaused] = useState(false);
   const [levelCompleted, setLevelCompleted] = useState(false);
@@ -121,6 +122,10 @@ export default function App() {
       setMoralitySummary(summary);
     });
 
+    const offAnchor = engine.events.on('guardian:anchor', ({ anchored }) => {
+      setGuardianAnchored(anchored);
+    });
+
     void engine.mount(host).then(() => {
       engine.setPaused(true);
     });
@@ -138,6 +143,7 @@ export default function App() {
       offDialogueOpen();
       offDialogueClose();
       offMorality();
+      offAnchor();
       engine.destroy();
       engineRef.current = null;
     };
@@ -180,6 +186,7 @@ export default function App() {
     setMemoryModal(null);
     setActiveDialogue(null);
     setMoralitySummary('O Guardião observa em equilíbrio');
+    setGuardianAnchored(false);
     setJournal([]);
     setLatestToast(null);
     setShardsFound(0);
@@ -222,6 +229,7 @@ export default function App() {
           input={engineRef.current.input}
           hasInteractPrompt={!!prompt}
           interactLabel={prompt?.label}
+          guardianAnchored={guardianAnchored}
         />
       )}
 
@@ -269,6 +277,7 @@ export default function App() {
         isPortrait={isPortrait}
         showTouchControls={showTouchControls}
         onToggleTouchControls={() => setShowTouchControls((v) => !v)}
+        guardianAnchored={guardianAnchored}
         muted={muted}
         onToggleMute={() => {
           const next = engineRef.current?.toggleMute() ?? !muted;

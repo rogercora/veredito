@@ -139,6 +139,7 @@ export class AtmosphereAndLighting {
     switches: RuntimeSwitch[],
     arcs: ElectricArcVfx[],
     waves: PulseWaveVfx[],
+    heartbeatPulse = 0,
   ): void {
     for (const p of this.particles) {
       p.x += (p.vx + Math.sin(time * 0.9 + p.phase) * 9) * dt;
@@ -164,7 +165,9 @@ export class AtmosphereAndLighting {
 
     lctx.globalCompositeOperation = 'source-over';
     lctx.clearRect(0, 0, lw, lh);
-    const darkness = player.aimingBolt ? this.ambientDarkness + 0.2 : this.ambientDarkness;
+    const sep = guardian.separationFactor;
+    const baseDark = player.aimingBolt ? this.ambientDarkness + 0.18 : this.ambientDarkness;
+    const darkness = Math.min(0.84, baseDark + sep * 0.36 + heartbeatPulse * 0.06);
     lctx.fillStyle = `rgba(3, 6, 12, ${darkness})`;
     lctx.fillRect(0, 0, lw, lh);
 
@@ -184,8 +187,8 @@ export class AtmosphereAndLighting {
       lctx.fill();
     };
 
-    cutLight(guardian.x, guardian.y, 325, 0.96);
-    cutLight(player.x, player.y - 36, 260, 0.97);
+    cutLight(guardian.x, guardian.y, 325 + sep * 65, 0.97);
+    cutLight(player.x, player.y - 36, 260 - sep * 105, Math.max(0.55, 0.97 - sep * 0.16));
 
     for (const sw of switches) {
       if (sw.activated) cutLight(sw.x, sw.y - 48, 195, 0.92);
@@ -203,13 +206,21 @@ export class AtmosphereAndLighting {
     this.lightSprite.width = viewW;
     this.lightSprite.height = viewH;
 
-    // Vinheta cinematográfica
+    // Vinheta cinematográfica + escuridão fechando nas bordas ao se separar do Guardião
     const vg = this.vignetteGfx;
     vg.clear();
     const border = Math.max(viewW, viewH) * 0.13;
-    vg.rect(0, 0, viewW, border * 0.36);
-    vg.fill({ color: 0x020408, alpha: 0.3 });
-    vg.rect(0, viewH - border * 0.46, viewW, border * 0.46);
-    vg.fill({ color: 0x020408, alpha: 0.42 });
+    vg.rect(0, 0, viewW, border * (0.36 + sep * 0.28));
+    vg.fill({ color: 0x020408, alpha: Math.min(0.82, 0.3 + sep * 0.32 + heartbeatPulse * 0.1) });
+    vg.rect(0, viewH - border * (0.46 + sep * 0.28), viewW, border * (0.46 + sep * 0.28));
+    vg.fill({ color: 0x020408, alpha: Math.min(0.86, 0.42 + sep * 0.3 + heartbeatPulse * 0.1) });
+    if (sep > 0.04) {
+      const sideW = border * (0.28 + sep * 0.55);
+      const sideAlpha = Math.min(0.76, sep * 0.38 + heartbeatPulse * 0.14);
+      vg.rect(0, 0, sideW, viewH);
+      vg.fill({ color: 0x020408, alpha: sideAlpha });
+      vg.rect(viewW - sideW, 0, sideW, viewH);
+      vg.fill({ color: 0x020408, alpha: sideAlpha });
+    }
   }
 }

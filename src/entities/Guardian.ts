@@ -40,6 +40,10 @@ export class Guardian {
   public time = 0;
   public orbitAngle = 0;
   public pulseGlow = 0;
+  public anchored = false;
+  public anchorX = 0;
+  public anchorY = 0;
+  public separationFactor = 0;
   public activeInterest: GuardianInterest | null = null;
   public readonly trail: GuardianTrailPoint[] = [];
 
@@ -59,6 +63,18 @@ export class Guardian {
     this.setMood('courage', 1.4);
   }
 
+  anchorAt(x: number, y: number): void {
+    this.anchored = true;
+    this.anchorX = x;
+    this.anchorY = y;
+    this.setMood('warm', 1.8);
+  }
+
+  recall(): void {
+    this.anchored = false;
+    this.setMood('curious', 1.2);
+  }
+
   update(dt: number, player: Player, interest: GuardianInterest | null): void {
     this.time += dt;
     this.pulseGlow = Math.max(0, this.pulseGlow - dt * 1.4);
@@ -72,26 +88,39 @@ export class Guardian {
       }
     }
 
-    // Posição alvo conforme estado emocional (idêntico ao protótipo original)
-    let offsetX = -player.facing * 56;
-    let offsetY = -74;
-    if (this.mood === 'warm' || this.mood === 'courage') {
-      offsetX = player.facing * 42;
-      offsetY = -82;
-    } else if (this.mood === 'recoil') {
-      offsetX = -player.facing * 124;
-      offsetY = -105;
-    } else if (this.mood === 'fear') {
-      offsetX = -player.facing * 36 + Math.sin(this.time * 14) * 5;
-      offsetY = -68;
-    }
+    let targetX: number;
+    let targetY: number;
 
-    let targetX = player.x + offsetX;
-    let targetY = player.y + offsetY + Math.sin(this.time * 1.9) * 11;
+    if (this.anchored) {
+      targetX = this.anchorX + Math.cos(this.time * 1.4) * 5;
+      targetY = this.anchorY + Math.sin(this.time * 2.1) * 7;
+      const dist = Math.hypot(player.x - this.x, player.y - this.y);
+      const targetSep = Math.max(0, Math.min(1, (dist - 180) / 440));
+      this.separationFactor += (targetSep - this.separationFactor) * (1 - Math.exp(-dt * 4.5));
+    } else {
+      // Posição alvo conforme estado emocional (idêntico ao protótipo original)
+      let offsetX = -player.facing * 56;
+      let offsetY = -74;
+      if (this.mood === 'warm' || this.mood === 'courage') {
+        offsetX = player.facing * 42;
+        offsetY = -82;
+      } else if (this.mood === 'recoil') {
+        offsetX = -player.facing * 124;
+        offsetY = -105;
+      } else if (this.mood === 'fear') {
+        offsetX = -player.facing * 36 + Math.sin(this.time * 14) * 5;
+        offsetY = -68;
+      }
 
-    if (interest && this.mood !== 'recoil') {
-      targetX = interest.x + Math.cos(this.time * 2.5) * 12;
-      targetY = interest.y - 32 + Math.sin(this.time * 2.5) * 10;
+      targetX = player.x + offsetX;
+      targetY = player.y + offsetY + Math.sin(this.time * 1.9) * 11;
+
+      if (interest && this.mood !== 'recoil') {
+        targetX = interest.x + Math.cos(this.time * 2.5) * 12;
+        targetY = interest.y - 32 + Math.sin(this.time * 2.5) * 10;
+      }
+
+      this.separationFactor += (0 - this.separationFactor) * (1 - Math.exp(-dt * 4.5));
     }
 
     // Física de mola amortecida suave do protótipo original

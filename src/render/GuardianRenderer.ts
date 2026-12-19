@@ -19,6 +19,7 @@ export class GuardianRenderer {
   private ring2Container = new Container();
   private ring1Gfx = new Graphics();
   private ring2Gfx = new Graphics();
+  private anchorGfx = new Graphics();
   private coreGfx = new Graphics();
 
   constructor() {
@@ -36,6 +37,7 @@ export class GuardianRenderer {
     this.trailGfx.blendMode = 'add';
     this.ring1Gfx.blendMode = 'add';
     this.ring2Gfx.blendMode = 'add';
+    this.anchorGfx.blendMode = 'add';
     this.coreGfx.blendMode = 'add';
 
     this.ring1Container.addChild(this.ring1Gfx);
@@ -46,11 +48,12 @@ export class GuardianRenderer {
       this.trailGfx,
       this.ring1Container,
       this.ring2Container,
+      this.anchorGfx,
       this.coreGfx,
     );
   }
 
-  update(guardian: Guardian, _player: Player, time: number): void {
+  update(guardian: Guardian, player: Player, time: number): void {
     const gx = guardian.x;
     const gy = guardian.y;
     const pulse = 1 + Math.sin(time * (guardian.mood === 'fear' ? 9 : 3.2)) * 0.11 + guardian.pulseGlow * 0.25;
@@ -90,6 +93,35 @@ export class GuardianRenderer {
     this.ring2Gfx.clear();
     this.ring2Gfx.ellipse(0, 0, 18 * pulse, 7 * pulse);
     this.ring2Gfx.stroke({ color, width: 1.2, alpha: 0.44 });
+
+    // 3b. Indicador sutil de âncora e fio direcional ao se separar do Guardião
+    const ag = this.anchorGfx;
+    ag.clear();
+    if (guardian.anchored) {
+      const aPulse = Math.sin(time * 3.5);
+      ag.ellipse(gx, gy + 26, 26 + aPulse * 4, 7 + aPulse * 1.4);
+      ag.stroke({ color, width: 1.4, alpha: 0.44 });
+      ag.moveTo(gx, gy + 10);
+      ag.lineTo(gx, gy + 26);
+      ag.stroke({ color, width: 1.2, alpha: 0.3 });
+
+      if (guardian.separationFactor > 0.25) {
+        const px = player.x;
+        const py = player.y - 42;
+        const dx = gx - px;
+        const dy = gy - py;
+        const dist = Math.hypot(dx, dy) || 1;
+        const len = Math.min(72, dist);
+        const tx = px + (dx / dist) * len;
+        const ty = py + (dy / dist) * len;
+        const cueAlpha = 0.16 + guardian.separationFactor * 0.24;
+        ag.moveTo(px + (dx / dist) * 18, py + (dy / dist) * 18);
+        ag.lineTo(tx, ty);
+        ag.stroke({ color, width: 1.2, alpha: cueAlpha });
+        ag.circle(tx, ty, 2.4);
+        ag.fill({ color, alpha: cueAlpha * 1.3 });
+      }
+    }
 
     // 4. Núcleo luminoso branco puro (5.2px * pulse)
     const cg = this.coreGfx;

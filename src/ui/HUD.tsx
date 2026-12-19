@@ -33,6 +33,7 @@ interface HUDProps {
   isPortrait: boolean;
   showTouchControls: boolean;
   onToggleTouchControls: () => void;
+  guardianAnchored?: boolean;
   muted: boolean;
   onToggleMute: () => void;
   canFullscreen?: boolean;
@@ -61,6 +62,7 @@ export function HUD({
   isPortrait,
   showTouchControls,
   onToggleTouchControls,
+  guardianAnchored = false,
   muted,
   onToggleMute,
   canFullscreen,
@@ -169,6 +171,19 @@ export function HUD({
           </button>
         </div>
       </div>
+
+      {/* Indicador discreto no desktop quando o Guardião está ancorado */}
+      {guardianAnchored && !showTouchControls && !journalOpen && !memoryModal && !paused && (
+        <div
+          className="hud-glass-warm pointer-events-none fixed z-40 rounded-full px-3.5 py-1.5 text-[10px] tracking-[0.18em] text-amber-100/90 uppercase"
+          style={{
+            left: 'calc(var(--safe-left) + 24px)',
+            bottom: 'calc(var(--safe-bottom) + 22px)',
+          }}
+        >
+          Guardião ancorado · [G] Chamar
+        </div>
+      )}
 
       {/* Cartão "REGISTRO DO GUARDIÃO" (canto inferior direito, igual à arte conceitual) */}
       {latestToast && !journalOpen && !memoryModal && (

@@ -93,6 +93,9 @@ export class GameEngine {
   private lastPromptKey = '';
   private paused = false;
   private mouseAiming = false;
+  private heartbeatTimer = 0;
+  private heartbeatPulse = 0;
+  private lastAnchorEmit = { anchored: false, sepBucket: 0 };
 
   async mount(host: HTMLElement): Promise<void> {
     const app = new Application();
@@ -181,6 +184,10 @@ export class GameEngine {
     this.completedDialogues.clear();
     this.activeDialogueTrigger = null;
     this.puddleVisionTriggered = false;
+    this.heartbeatTimer = 0;
+    this.heartbeatPulse = 0;
+    this.lastAnchorEmit = { anchored: false, sepBucket: 0 };
+    this.events.emit('guardian:anchor', { anchored: false, separation: 0 });
 
     this.camera.setViewport(this.viewW, this.viewH);
     this.camera.snapTo(this.player.x, this.player.y, level.width, level.height);
@@ -332,8 +339,10 @@ export class GameEngine {
 
     const input = this.input.poll();
 
-    // 1. Mira Tátil / Mouse em Câmera Lenta (Bullet-Time!)
-    const canAim = input.boltAiming && this.player.boltCooldown <= 0;
+    // 1. Mira Tátil / Mouse em Câmera Lenta (Bullet-Time!) + Limite de alcance quando Guardião está ancorado longe
+    const distToGuardian = Math.hypot(this.player.x - this.guardian.x, this.player.y - this.guardian.y);
+    const boltOutOfRange = this.guardian.anchored && distToGuardian > 520;
+    const canAim = input.boltAiming && this.player.boltCooldown <= 0 && !boltOutOfRange;
     this.player.aimingBolt = canAim;
     this.timeScale.setTargetScale(canAim ? 0.28 : 1.0);
     this.audio.setSlowMoEffect(canAim);
@@ -350,10 +359,70 @@ export class GameEngine {
 
     // Disparo da Descarga Elétrica (ao soltar a mira lenta OU disparo rápido [X])
     if (input.boltReleaseFired || input.boltQuickFired) {
-      const fireAngle = input.boltReleaseFired
-        ? (input.boltAimAngle ?? (this.player.facing > 0 ? 0 : Math.PI))
-        : (this.player.facing > 0 ? 0 : Math.PI);
-      this.fireElectricBolt(fireAngle);
+      if (boltOutOfRange) {
+        this.audio.playAnchor(false);
+        mobileBridge.haptic('light');
+      } else {
+        const fireAngle = input.boltReleaseFired
+          ? (input.boltAimAngle ?? (this.player.facing > 0 ? 0 : Math.PI))
+          : (this.player.facing > 0 ? 0 : Math.PI);
+        this.fireElectricBolt(fireAngle);
+      }
+    }
+
+    // Mecânica-Alma (T1.2): Ancorar / Separar o Guardião
+    if (input.anchorPressed) {
+      if (this.guardian.anchored) {
+        this.guardian.recall();
+        this.audio.playAnchor(false);
+        mobileBridge.haptic('light');
+      } else {
+        // Se estiver perto de uma Placa de Pressão, encaixa o Guardião acima dela!
+        let ax = this.guardian.x;
+        let ay = this.guardian.y;
+        for (const pl of this.plates) {
+          const pcx = pl.x + pl.w * 0.5;
+          if (
+            Math.hypot(this.player.x - pcx, this.player.y - pl.y) < 135 ||
+            Math.hypot(this.guardian.x - pcx, this.guardian.y - pl.y) < 135
+          ) {
+            ax = pcx;
+            ay = pl.y - 46;
+            break;
+          }
+        }
+        this.guardian.anchorAt(ax, ay);
+        this.audio.playAnchor(true);
+        mobileBridge.haptic('medium');
+        this.spawnSparks(ax, ay, 0x7ee8fa, 10);
+      }
+      this.lastAnchorEmit = { anchored: this.guardian.anchored, sepBucket: -1 };
+    }
+
+    this.audio.setSeparationEffect(this.guardian.separationFactor);
+    this.heartbeatPulse = Math.max(0, this.heartbeatPulse - fixedDt * 3.8);
+    if (this.guardian.anchored && this.guardian.separationFactor > 0.22) {
+      this.heartbeatTimer -= fixedDt;
+      if (this.heartbeatTimer <= 0) {
+        this.heartbeatTimer = 1.28 - this.guardian.separationFactor * 0.6;
+        this.heartbeatPulse = 0.5 + this.guardian.separationFactor * 0.5;
+        this.audio.playHeartbeat(this.guardian.separationFactor);
+        mobileBridge.haptic(this.guardian.separationFactor > 0.65 ? 'medium' : 'light');
+      }
+    } else {
+      this.heartbeatTimer = 0.15;
+    }
+
+    const sepBucket = Math.round(this.guardian.separationFactor * 10);
+    if (
+      this.guardian.anchored !== this.lastAnchorEmit.anchored ||
+      sepBucket !== this.lastAnchorEmit.sepBucket
+    ) {
+      this.lastAnchorEmit = { anchored: this.guardian.anchored, sepBucket };
+      this.events.emit('guardian:anchor', {
+        anchored: this.guardian.anchored,
+        separation: this.guardian.separationFactor,
+      });
     }
 
     const dt = this.timeScale.update(fixedDt);
@@ -683,8 +752,12 @@ export class GameEngine {
       const crateOn = this.crates.some(
         (c) => Math.abs(c.y + c.h - pl.y) < 14 && c.x + c.w > pl.x && c.x < pl.x + pl.w,
       );
+      const guardianOn =
+        this.guardian.anchored &&
+        Math.abs(this.guardian.x - (pl.x + pl.w * 0.5)) < pl.w * 0.72 &&
+        Math.abs(this.guardian.y - pl.y) < 120;
       const wasPressed = pl.pressed;
-      pl.pressed = playerOn || crateOn;
+      pl.pressed = playerOn || crateOn || guardianOn;
       if (pl.pressed && !wasPressed) {
         this.audio.playChime(true);
         mobileBridge.haptic('medium');
@@ -922,6 +995,7 @@ export class GameEngine {
       this.switches,
       this.arcs,
       this.waves,
+      this.heartbeatPulse,
     );
   }
 }

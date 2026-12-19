@@ -5,6 +5,7 @@ interface TouchOverlayProps {
   input: InputManager;
   hasInteractPrompt: boolean;
   interactLabel?: string;
+  guardianAnchored?: boolean;
 }
 
 /**
@@ -18,7 +19,12 @@ interface TouchOverlayProps {
  *   - PULAR (Botão principal isolado por pointerId)
  *   - INTERAGIR (Contextual)
  */
-export function TouchOverlay({ input, hasInteractPrompt, interactLabel }: TouchOverlayProps) {
+export function TouchOverlay({
+  input,
+  hasInteractPrompt,
+  interactLabel,
+  guardianAnchored = false,
+}: TouchOverlayProps) {
   const [stick, setStick] = useState({
     active: false,
     originX: 0,
@@ -217,14 +223,37 @@ export function TouchOverlay({ input, hasInteractPrompt, interactLabel }: TouchO
         )}
       </div>
 
-      {/* Metade direita: Arco Ergonômico Compacto (Raio com Mira Lenta, Pulso, Dash, Pular, Interagir) */}
+      {/* Metade direita: Botão Ancorar/Chamar + Arco Ergonômico Compacto */}
       <div
-        className="pointer-events-none fixed flex items-end gap-2 sm:gap-2.5"
+        className="pointer-events-none fixed flex flex-col items-end gap-2 sm:gap-2.5"
         style={{
           right: 'calc(var(--safe-right) + 18px)',
           bottom: 'calc(var(--safe-bottom) + 18px)',
         }}
       >
+        <button
+          type="button"
+          onContextMenu={preventMenu}
+          onPointerDown={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            input.triggerTouchAnchor();
+          }}
+          className={`pointer-events-auto flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[9px] font-medium tracking-[0.16em] uppercase backdrop-blur-sm transition active:scale-95 touch-none sm:h-10 sm:text-[10px] ${
+            guardianAnchored
+              ? 'border-amber-200/75 bg-amber-300/20 text-amber-100 shadow-[0_0_20px_rgba(244,201,122,0.38)]'
+              : 'border-cyan-200/35 bg-slate-950/55 text-cyan-100/90'
+          }`}
+        >
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${
+              guardianAnchored ? 'bg-amber-200 shadow-[0_0_8px_rgba(253,230,138,0.9)]' : 'bg-cyan-200/80'
+            }`}
+          />
+          {guardianAnchored ? 'Chamar' : 'Ancorar'}
+        </button>
+
+        <div className="pointer-events-none flex items-end gap-2 sm:gap-2.5">
         {hasInteractPrompt && (
           <button
             type="button"
@@ -307,6 +336,7 @@ export function TouchOverlay({ input, hasInteractPrompt, interactLabel }: TouchO
           >
             Pular
           </button>
+        </div>
         </div>
       </div>
     </div>

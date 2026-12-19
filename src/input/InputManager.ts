@@ -6,6 +6,7 @@ export interface InputState {
   dashPressed: boolean;
   interactPressed: boolean;
   pulsePressed: boolean;
+  anchorPressed: boolean;
   // Mira tátil / mouse em câmera lenta para Descarga Elétrica
   boltAiming: boolean;
   boltAimAngle: number | null; // radianos (null = usa player.facing)
@@ -23,6 +24,7 @@ export class InputManager {
   private pendingDash = false;
   private pendingInteract = false;
   private pendingPulse = false;
+  private pendingAnchor = false;
 
   // Estado de mira da Descarga Elétrica (Touch ou Mouse)
   private aimActive = false;
@@ -35,6 +37,7 @@ export class InputManager {
   private prevGpInteract = false;
   private prevGpPulse = false;
   private prevGpBolt = false;
+  private prevGpAnchor = false;
 
   public activeDevice: 'touch' | 'keyboard' | 'gamepad' = 'touch';
 
@@ -79,6 +82,11 @@ export class InputManager {
   triggerTouchPulse(): void {
     this.activeDevice = 'touch';
     this.pendingPulse = true;
+  }
+
+  triggerTouchAnchor(): void {
+    this.activeDevice = 'touch';
+    this.pendingAnchor = true;
   }
 
   /** Chamado ao segurar e arrastar o botão RAIO no touch ou o mouse no desktop */
@@ -141,6 +149,10 @@ export class InputManager {
       const bNow = !!gp.buttons[7]?.pressed;
       if (bNow && !this.prevGpBolt) this.pendingBoltQuick = true;
       this.prevGpBolt = bNow;
+
+      const aNow = !!gp.buttons[6]?.pressed;
+      if (aNow && !this.prevGpAnchor) this.pendingAnchor = true;
+      this.prevGpAnchor = aNow;
     }
 
     const moveX =
@@ -158,6 +170,7 @@ export class InputManager {
       dashPressed: this.pendingDash,
       interactPressed: this.pendingInteract,
       pulsePressed: this.pendingPulse,
+      anchorPressed: this.pendingAnchor,
       boltAiming: this.aimActive,
       boltAimAngle: this.aimAngle,
       boltReleaseFired: this.pendingBoltRelease,
@@ -168,6 +181,7 @@ export class InputManager {
     this.pendingDash = false;
     this.pendingInteract = false;
     this.pendingPulse = false;
+    this.pendingAnchor = false;
     this.pendingBoltRelease = false;
     this.pendingBoltQuick = false;
 
@@ -196,6 +210,9 @@ export class InputManager {
       }
       if (e.code === 'KeyX' || e.code === 'KeyC') {
         this.pendingBoltQuick = true;
+      }
+      if (e.code === 'KeyG') {
+        this.pendingAnchor = true;
       }
     }
   };

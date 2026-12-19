@@ -10,6 +10,8 @@ export class AudioEngine {
   private masterGain: GainNode | null = null;
   private musicFilter: BiquadFilterNode | null = null;
   private musicTimer: number | null = null;
+  private slowMoActive = false;
+  private separationLevel = 0;
   public muted = false;
 
   unlock(): void {
@@ -43,8 +45,64 @@ export class AudioEngine {
 
   /** Abafa suavemente o áudio durante a mira em câmera lenta (Bullet-Time) */
   setSlowMoEffect(active: boolean): void {
+    this.slowMoActive = active;
+    this.updateFilter();
+  }
+
+  /** Abafa progressivamente o ambiente ao se separar do Guardião ancorado */
+  setSeparationEffect(level: number): void {
+    this.separationLevel = Math.max(0, Math.min(1, level));
+    this.updateFilter();
+  }
+
+  private updateFilter(): void {
     if (!this.musicFilter || !this.ctx) return;
-    this.musicFilter.frequency.setTargetAtTime(active ? 320 : 1400, this.ctx.currentTime, 0.08);
+    const freq = this.slowMoActive ? 320 : 1400 - this.separationLevel * 980;
+    this.musicFilter.frequency.setTargetAtTime(freq, this.ctx.currentTime, 0.08);
+  }
+
+  playAnchor(anchored: boolean): void {
+    if (!this.ctx || !this.masterGain || this.muted) return;
+    const t = this.ctx.currentTime;
+    const freqs = anchored ? [330, 495] : [495, 370];
+    freqs.forEach((f, idx) => {
+      if (!this.ctx || !this.masterGain) return;
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, t + idx * 0.07);
+      g.gain.setValueAtTime(0.08, t + idx * 0.07);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + idx * 0.07 + 0.42);
+      osc.connect(g);
+      g.connect(this.masterGain);
+      osc.start(t + idx * 0.07);
+      osc.stop(t + idx * 0.07 + 0.45);
+    });
+  }
+
+  /** Batimento cardíaco grave duplo (lub-dub) ao ficar longe do Guardião */
+  playHeartbeat(intensity: number): void {
+    if (!this.ctx || !this.masterGain || this.muted) return;
+    const t = this.ctx.currentTime;
+    const vol = 0.06 + Math.max(0, Math.min(1, intensity)) * 0.15;
+
+    const thump = (start: number, startFreq: number, endFreq: number, gainScale: number) => {
+      if (!this.ctx || !this.masterGain) return;
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(startFreq, start);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, start + 0.14);
+      g.gain.setValueAtTime(vol * gainScale, start);
+      g.gain.exponentialRampToValueAtTime(0.0008, start + 0.16);
+      osc.connect(g);
+      g.connect(this.masterGain);
+      osc.start(start);
+      osc.stop(start + 0.18);
+    };
+
+    thump(t, 58, 36, 1.0);
+    thump(t + 0.16, 50, 32, 0.72);
   }
 
   playStep(inWater: boolean): void {
