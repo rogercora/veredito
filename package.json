@@ -1,5 +1,7 @@
 {
-  "name": "react-example",
+  "name": "veredito",
+  "description": "VEREDITO — Jogo indie 2D pós-apocalíptico de plataforma, puzzles ambientais e escolhas morais (PixiJS v8 + TypeScript + Capacitor).",
+  "license": "MIT",
   "private": true,
   "version": "0.0.0",
   "type": "module",

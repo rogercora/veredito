@@ -19,7 +19,9 @@
 ## SPRINT 0 — Deploy Contínuo (GitHub + Vercel) & Teste Real no Celular
 - [x] Criar `.npmrc` com `legacy-peer-deps=true` para garantir build limpo na Vercel
 - [x] Inicializar Git (`git init`), criar repositório no GitHub e fazer o primeiro `push` (`rogercora/veredito`)
-- [ ] Conectar o repositório na **Vercel** (deploy automático a cada atualização)
+- [x] Conectar o repositório na **Vercel** (deploy automático a cada atualização)
+- [x] Vitrine Open Source no GitHub (`README.md` com botão Jogar Agora, `LICENSE` dupla e `CONTRIBUTING.md`)
+- [ ] Gravar clipe curto (8–12s) de gameplay e converter em GIF (`docs/gameplay.gif`) para o topo do `README.md`
 - [ ] Testar a URL HTTPS no celular em modo paisagem (verificar tamanho dos botões, sensibilidade do joystick, mira lenta do Raio, FPS e áudio)
 - [ ] **Micro-ajustes pós-teste mobile** (calibrar tamanho/posição dos controles touch e escala visual na tela real do celular)
 

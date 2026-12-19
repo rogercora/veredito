@@ -1,0 +1,47 @@
+# VEREDITO — Licença Dupla (Dual License)
+
+Este projeto adota uma **licença dupla** para incentivar o aprendizado, a colaboração open source e a conexão entre desenvolvedores — ao mesmo tempo em que protege a identidade artística, sonora e narrativa original do jogo.
+
+---
+
+## 1. Código-Fonte (`src/`, configurações e scripts) — MIT License
+
+Aplica-se a todo o código-fonte do jogo (incluindo `src/`, arquivos de configuração de build/TypeScript e scripts utilitários), salvo aviso em contrário no próprio arquivo.
+
+MIT License
+
+Copyright (c) 2026 Roger Cora (rogercora)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## 2. Arte, Áudio, Personagens e Narrativa (`public/assets/`, `public/veredito.html` e documentos de design/história) — CC BY-NC-SA 4.0
+
+Aplica-se a todos os recursos criativos, incluindo ilustrações, sprites, cenários, áudio, nomes e conceitos de personagens (Guardião, Lina, Jonas, Clara & Tomás), diálogos, roteiro e documentos de design presentes em `public/assets/`, `public/veredito.html`, `GAME_DESIGN_AND_ARCHITECTURE.md`, `PLANO_MESTRE_VEREDITO_MOBILE.md`, `VISAO_PREMIADA_E_DESAFIOS_2026.md` e demais arquivos criativos.
+
+Esses materiais são disponibilizados sob a licença **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**:
+
+- **URL oficial:** https://creativecommons.org/licenses/by-nc-sa/4.0/
+- **Resumo:** Você pode compartilhar, estudar e adaptar esse material para fins **não comerciais**, desde que dê o devido crédito ao autor original (**Roger Cora**) e compartilhe eventuais adaptações sob a mesma licença.
+- **Uso comercial:** Qualquer uso comercial, redistribuição paga ou publicação em lojas de aplicativos/jogos contendo a arte, personagens ou história de **VEREDITO** requer **autorização prévia e por escrito** do autor.
+
+---
+
+> Em resumo: fique à vontade para estudar a engine em TypeScript/PixiJS v8, aprender com a arquitetura, enviar melhorias e trocar ideias com a comunidade — apenas respeite a obra criativa original.
