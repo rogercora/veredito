@@ -116,11 +116,13 @@ export class GameEngine {
     app.canvas.style.display = 'block';
     app.canvas.style.width = '100%';
     app.canvas.style.height = '100%';
+    app.canvas.style.touchAction = 'none';
 
-    // Mouse no desktop: segurar botão esquerdo mira em câmera lenta, soltar dispara! Direito = Dash
-    app.canvas.addEventListener('mousedown', this.onCanvasMouseDown);
-    window.addEventListener('mousemove', this.onCanvasMouseMove);
-    window.addEventListener('mouseup', this.onCanvasMouseUp);
+    // Mouse no desktop (somente pointerType === 'mouse'): evita toques mobile acionarem mira/zoom fantasma!
+    app.canvas.addEventListener('pointerdown', this.onCanvasPointerDown);
+    window.addEventListener('pointermove', this.onCanvasPointerMove);
+    window.addEventListener('pointerup', this.onCanvasPointerUp);
+    window.addEventListener('pointercancel', this.onCanvasPointerUp);
     app.canvas.addEventListener('contextmenu', this.onCanvasContextMenu);
     window.addEventListener('pointerdown', this.unlockAudioOnce, { once: true });
     window.addEventListener('keydown', this.unlockAudioOnce, { once: true });
@@ -145,6 +147,7 @@ export class GameEngine {
 
     this.handleResize();
     window.addEventListener('resize', this.handleResize);
+    window.visualViewport?.addEventListener('resize', this.handleResize);
 
     await this.loadLevel(LEVEL_1_1);
 
@@ -251,10 +254,12 @@ export class GameEngine {
     this.input.destroy();
     this.audio.destroy();
     window.removeEventListener('resize', this.handleResize);
-    window.removeEventListener('mousemove', this.onCanvasMouseMove);
-    window.removeEventListener('mouseup', this.onCanvasMouseUp);
+    window.visualViewport?.removeEventListener('resize', this.handleResize);
+    window.removeEventListener('pointermove', this.onCanvasPointerMove);
+    window.removeEventListener('pointerup', this.onCanvasPointerUp);
+    window.removeEventListener('pointercancel', this.onCanvasPointerUp);
     if (this.app) {
-      this.app.canvas.removeEventListener('mousedown', this.onCanvasMouseDown);
+      this.app.canvas.removeEventListener('pointerdown', this.onCanvasPointerDown);
       this.app.canvas.removeEventListener('contextmenu', this.onCanvasContextMenu);
       this.app.destroy(true, { children: true });
       this.app = null;
@@ -276,8 +281,8 @@ export class GameEngine {
     return { x: wx, y: wy };
   }
 
-  private onCanvasMouseDown = (e: MouseEvent): void => {
-    if (this.paused) return;
+  private onCanvasPointerDown = (e: PointerEvent): void => {
+    if (e.pointerType !== 'mouse' || this.paused) return;
     this.audio.unlock();
     if (e.button === 0) {
       this.mouseAiming = true;
@@ -288,16 +293,16 @@ export class GameEngine {
     }
   };
 
-  private onCanvasMouseMove = (e: MouseEvent): void => {
-    if (!this.mouseAiming) return;
+  private onCanvasPointerMove = (e: PointerEvent): void => {
+    if (e.pointerType !== 'mouse' || !this.mouseAiming) return;
     const w = this.screenToWorld(e.clientX, e.clientY);
     const hand = this.player.handPosition;
     const angle = Math.atan2(w.y - hand.y, w.x - hand.x);
     this.input.setBoltAim(true, angle);
   };
 
-  private onCanvasMouseUp = (e: MouseEvent): void => {
-    if (!this.mouseAiming || e.button !== 0) return;
+  private onCanvasPointerUp = (e: PointerEvent): void => {
+    if (e.pointerType !== 'mouse' || !this.mouseAiming || e.button !== 0) return;
     this.mouseAiming = false;
     const w = this.screenToWorld(e.clientX, e.clientY);
     const hand = this.player.handPosition;

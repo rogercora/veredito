@@ -1,4 +1,4 @@
-import { BookOpen, Pause, Play, RotateCcw, Smartphone, Volume2, VolumeX } from 'lucide-react';
+import { BookOpen, Maximize2, Minimize2, Pause, Play, RotateCcw, Smartphone, Volume2, VolumeX } from 'lucide-react';
 
 export interface JournalItem {
   id: string;
@@ -35,6 +35,9 @@ interface HUDProps {
   onToggleTouchControls: () => void;
   muted: boolean;
   onToggleMute: () => void;
+  canFullscreen?: boolean;
+  isFullscreen?: boolean;
+  onToggleFullscreen?: () => void;
 }
 
 export function HUD({
@@ -60,6 +63,9 @@ export function HUD({
   onToggleTouchControls,
   muted,
   onToggleMute,
+  canFullscreen,
+  isFullscreen,
+  onToggleFullscreen,
 }: HUDProps) {
   return (
     <div className="pointer-events-none fixed inset-0 z-40 flex flex-col justify-between">
@@ -116,6 +122,17 @@ export function HUD({
           >
             {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
           </button>
+
+          {canFullscreen && onToggleFullscreen && (
+            <button
+              type="button"
+              onClick={onToggleFullscreen}
+              title={isFullscreen ? 'Sair da tela cheia' : 'Tela cheia'}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/25 bg-slate-950/40 text-slate-200/85 transition hover:border-cyan-200/60"
+            >
+              {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+            </button>
+          )}
 
           <button
             type="button"
@@ -197,7 +214,7 @@ export function HUD({
       {/* Modal do Diário do Guardião */}
       {journalOpen && (
         <div className="pointer-events-auto fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-5 backdrop-blur-sm">
-          <div className="hud-glass-warm max-h-[82vh] w-full max-w-lg overflow-y-auto rounded-2xl p-6">
+          <div className="hud-glass-warm hud-scrollable max-h-[82vh] w-full max-w-lg overflow-y-auto rounded-2xl p-6">
             <div className="flex items-center justify-between border-b border-amber-200/20 pb-3">
               <div>
                 <p className="text-[10px] tracking-[0.26em] text-amber-200/75 uppercase">

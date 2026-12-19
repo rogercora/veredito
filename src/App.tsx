@@ -33,13 +33,32 @@ export default function App() {
   const [isPortrait, setIsPortrait] = useState(mobileBridge.isPortrait());
   const [showTouchControls, setShowTouchControls] = useState(true);
   const [muted, setMuted] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [engineReady, setEngineReady] = useState(false);
   const [started, setStarted] = useState(false);
+  const canFullscreen = typeof document !== 'undefined' && !!document.documentElement.requestFullscreen;
 
   useEffect(() => {
     const onResize = () => setIsPortrait(mobileBridge.isPortrait());
+    const onFullscreenChange = () => setIsFullscreen(!!document.fullscreenElement);
+    const preventGesture = (e: Event) => e.preventDefault();
+
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    window.visualViewport?.addEventListener('resize', onResize);
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    // Bloqueia apenas gesto de pinça de página do Safari iOS (câmera cinematográfica do jogo continua intacta!)
+    document.addEventListener('gesturestart', preventGesture, { passive: false });
+    document.addEventListener('gesturechange', preventGesture, { passive: false });
+    document.addEventListener('gestureend', preventGesture, { passive: false });
+
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.visualViewport?.removeEventListener('resize', onResize);
+      document.removeEventListener('fullscreenchange', onFullscreenChange);
+      document.removeEventListener('gesturestart', preventGesture);
+      document.removeEventListener('gesturechange', preventGesture);
+      document.removeEventListener('gestureend', preventGesture);
+    };
   }, []);
 
   useEffect(() => {
@@ -174,8 +193,20 @@ export default function App() {
     engineRef.current?.setPaused(false);
   };
 
+  const handleToggleFullscreen = () => {
+    try {
+      if (!document.fullscreenElement) {
+        void document.documentElement.requestFullscreen?.();
+      } else {
+        void document.exitFullscreen?.();
+      }
+    } catch {
+      // Ignore on unsupported browsers
+    }
+  };
+
   return (
-    <main className="relative h-screen w-screen overflow-hidden bg-[#070a0f]">
+    <main className="fixed inset-0 h-[100dvh] w-[100dvw] overflow-hidden bg-[#070a0f] select-none touch-none">
       {/* Canvas WebGL2 (PixiJS v8) */}
       <div ref={hostRef} className="h-full w-full" />
 
@@ -243,6 +274,9 @@ export default function App() {
           const next = engineRef.current?.toggleMute() ?? !muted;
           setMuted(next);
         }}
+        canFullscreen={canFullscreen}
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={handleToggleFullscreen}
       />
       )}
     </main>
