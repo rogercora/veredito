@@ -1,3 +1,5 @@
+import type { DialogueSceneDef } from '../engine/MoralitySystem';
+
 export interface PlatformDef {
   id?: string;
   x: number;
@@ -83,6 +85,15 @@ export interface PropDef {
   customTexture?: string;
 }
 
+export interface DialogueTriggerDef {
+  id: string;
+  x: number;
+  y: number;
+  radius?: number;
+  promptLabel: string;
+  scene: DialogueSceneDef;
+}
+
 export interface CameraZone {
   id: string;
   x: number;
@@ -134,6 +145,7 @@ export interface LevelDefinition {
   memories: MemoryEcoDef[];
   shards: ShardDef[];
   cameraZones: CameraZone[];
+  dialogues?: DialogueTriggerDef[];
   exit: { x: number; y: number; label: string };
   artOverrides?: CustomArtOverrides;
 }

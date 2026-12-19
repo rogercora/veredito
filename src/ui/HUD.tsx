@@ -19,6 +19,7 @@ interface HUDProps {
   showBanner: boolean;
   journal: JournalItem[];
   latestToast: JournalItem | null;
+  moralitySummary?: string;
   memoryModal: MemoryModalData | null;
   onCloseMemory: () => void;
   journalOpen: boolean;
@@ -43,6 +44,7 @@ export function HUD({
   showBanner,
   journal,
   latestToast,
+  moralitySummary,
   memoryModal,
   onCloseMemory,
   journalOpen,
@@ -208,6 +210,10 @@ export function HUD({
               </span>
             </div>
 
+            <p className="font-editorial mt-3 border-b border-amber-200/10 pb-2.5 text-sm italic text-amber-100/80">
+              {moralitySummary || 'O Guardião observa em equilíbrio'}
+            </p>
+
             {journal.length === 0 ? (
               <p className="font-editorial py-8 text-center text-lg text-slate-300/70">
                 O Guardião apenas observa seus primeiros passos nas cinzas...
@@ -255,8 +261,8 @@ export function HUD({
             </h2>
             {levelCompleted && (
               <p className="font-editorial mt-2 text-lg text-slate-300">
-                Vertical Slice da Fase 1 concluído. Fragmentos coletados: {shardsFound}/{shardsTotal}.
-                A Fase 2 trará o Pulso completo, Descarga Elétrica com mira tátil, puzzles e áudio.
+                Ato 1 — Fase 1-1 concluída. Fragmentos coletados: {shardsFound}/{shardsTotal}.
+                Suas escolhas e ações ficaram registradas no Diário do Guardião.
               </p>
             )}
             <div className="mt-6 flex items-center justify-center gap-3">

@@ -3,12 +3,13 @@ import { AudioEngine } from '../audio/AudioEngine';
 import { CameraSystem } from '../engine/CameraSystem';
 import { EventBus } from '../engine/EventBus';
 import { GameLoop } from '../engine/GameLoop';
+import { MoralitySystem, type DialogueChoiceDef } from '../engine/MoralitySystem';
 import { TimeScale } from '../engine/TimeScale';
 import { Guardian, type GuardianInterest } from '../entities/Guardian';
 import { Player } from '../entities/Player';
 import { InputManager } from '../input/InputManager';
 import { LEVEL_1_1 } from '../levels/act1/level_1_1';
-import type { LevelDefinition } from '../levels/LevelSchema';
+import type { DialogueTriggerDef, LevelDefinition } from '../levels/LevelSchema';
 import { ACT_PALETTES } from '../levels/palettes';
 import { mobileBridge } from '../mobile/MobileBridge';
 import {
@@ -40,6 +41,7 @@ export class GameEngine {
   public readonly events = new EventBus();
   public readonly input = new InputManager();
   public readonly audio = new AudioEngine();
+  public readonly morality = new MoralitySystem();
 
   private app: Application | null = null;
   private loop: GameLoop | null = null;
@@ -84,6 +86,8 @@ export class GameEngine {
   private foundMemories = new Set<string>();
   private collectedShards = new Set<string>();
   private triggeredJournals = new Set<string>();
+  private completedDialogues = new Set<string>();
+  private activeDialogueTrigger: DialogueTriggerDef | null = null;
   private puddleVisionTriggered = false;
   private lastLetterbox = -1;
   private lastPromptKey = '';
@@ -171,6 +175,8 @@ export class GameEngine {
     this.foundMemories.clear();
     this.collectedShards.clear();
     this.triggeredJournals.clear();
+    this.completedDialogues.clear();
+    this.activeDialogueTrigger = null;
     this.puddleVisionTriggered = false;
 
     this.camera.setViewport(this.viewW, this.viewH);
@@ -201,7 +207,38 @@ export class GameEngine {
   }
 
   restartLevel(): void {
+    this.morality.reset();
+    this.events.emit('morality:update', {
+      summary: this.morality.getPoeticSummary(),
+      dominant: this.morality.getDominantAxis(),
+    });
     void this.loadLevel(this.level);
+  }
+
+  resolveDialogueChoice(choice: DialogueChoiceDef): void {
+    this.morality.recordChoice(choice);
+    this.guardian.setMood(choice.guardianMood, 5.5);
+    this.audio.playChime(choice.axis !== 'selfish' && choice.axis !== 'fear');
+    mobileBridge.haptic('medium');
+    this.events.emit('journal:entry', {
+      id: `choice_${choice.id}`,
+      title: choice.journalTitle,
+      quote: choice.journalQuote,
+      mood: choice.guardianMood === 'fear' ? 'recoil' : choice.guardianMood,
+    });
+    this.events.emit('morality:update', {
+      summary: this.morality.getPoeticSummary(),
+      dominant: this.morality.getDominantAxis(),
+    });
+    if (this.activeDialogueTrigger) {
+      this.completedDialogues.add(this.activeDialogueTrigger.id);
+    }
+  }
+
+  closeDialogue(): void {
+    this.activeDialogueTrigger = null;
+    this.setPaused(false);
+    this.events.emit('dialogue:close', undefined);
   }
 
   toggleMute(): boolean {
@@ -764,6 +801,29 @@ export class GameEngine {
       }
     }
 
+    for (const d of this.level.dialogues ?? []) {
+      if (this.completedDialogues.has(d.id)) continue;
+      const dist = Math.hypot(this.player.x - d.x, this.player.y - d.y);
+      if (dist < 180 && !interest) {
+        interest = { x: d.x, y: d.y - 24, kind: 'memory' };
+      }
+      if (dist < (d.radius ?? 78)) {
+        prompt = {
+          label: d.promptLabel,
+          actionKey: 'E',
+          worldX: d.x,
+          worldY: d.y - 78,
+        };
+        if (interactPressed) {
+          this.activeDialogueTrigger = d;
+          this.setPaused(true);
+          this.audio.playChime(true);
+          mobileBridge.haptic('light');
+          this.events.emit('dialogue:open', { triggerId: d.id, scene: d.scene });
+        }
+      }
+    }
+
     const puddle = this.getPlayerPuddle();
     if (puddle?.preFlashVision && !interest) {
       interest = { x: puddle.x + puddle.w * 0.5, y: puddle.y, kind: 'puddle' };
@@ -834,6 +894,11 @@ export class GameEngine {
       this.waves,
       this.sparks,
       this.aimPreview,
+      (this.level.dialogues ?? []).map((d) => ({
+        x: d.x,
+        y: d.y,
+        completed: this.completedDialogues.has(d.id),
+      })),
     );
     this.charRenderer.update(this.player, this.guardian, this.time);
     this.guardianRenderer.update(this.guardian, this.player, this.time);

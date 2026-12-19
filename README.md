@@ -111,9 +111,9 @@ npm run build  # vite build
 ## Documentação do Projeto
 
 - [`TASKS_ROADMAP.md`](TASKS_ROADMAP.md) — Quadro vivo de sprints e próximas tasks.
-- [`VISAO_PREMIADA_E_DESAFIOS_2026.md`](VISAO_PREMIADA_E_DESAFIOS_2026.md) — Visão estratégica, novos desafios e interações mobile-first.
-- [`PLANO_MESTRE_VEREDITO_MOBILE.md`](PLANO_MESTRE_VEREDITO_MOBILE.md) — Planejamento de produção mobile em fases.
-- [`GAME_DESIGN_AND_ARCHITECTURE.md`](GAME_DESIGN_AND_ARCHITECTURE.md) — GDD inicial, direção de arte e arquitetura técnica.
+- [`docs/VISAO_PREMIADA_E_DESAFIOS_2026.md`](docs/VISAO_PREMIADA_E_DESAFIOS_2026.md) — Visão estratégica, novos desafios e interações mobile-first.
+- [`docs/PLANO_MESTRE_VEREDITO_MOBILE.md`](docs/PLANO_MESTRE_VEREDITO_MOBILE.md) — Planejamento de produção mobile em fases.
+- [`docs/GAME_DESIGN_AND_ARCHITECTURE.md`](docs/GAME_DESIGN_AND_ARCHITECTURE.md) — GDD inicial, direção de arte e arquitetura técnica.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — Como testar, reportar bugs e contribuir com o código.
 
 ---

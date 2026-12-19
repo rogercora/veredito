@@ -1,3 +1,5 @@
+import type { DialogueSceneDef, MoralAxis } from './MoralitySystem';
+
 export type GameEventMap = {
   'journal:entry': {
     id: string;
@@ -37,6 +39,15 @@ export type GameEventMap = {
   };
   'level:complete': {
     levelId: string;
+  };
+  'dialogue:open': {
+    triggerId: string;
+    scene: DialogueSceneDef;
+  };
+  'dialogue:close': void;
+  'morality:update': {
+    summary: string;
+    dominant: MoralAxis | 'balanced';
   };
 };
 

@@ -133,6 +133,7 @@ export class EffectsRenderer {
     waves: PulseWaveVfx[],
     sparks: SparkVfx[],
     aimPreview: { endX: number; endY: number; lockedTarget: boolean } | null,
+    dialogues?: Array<{ x: number; y: number; completed: boolean }>,
   ): void {
     const g = this.worldItemsGfx;
     g.clear();
@@ -250,9 +251,41 @@ export class EffectsRenderer {
       }
     }
 
+    // 7. Gatilhos de Diálogo / Transmissores (silhueta metálica + antena discreta)
+    if (dialogues) {
+      for (const d of dialogues) {
+        g.roundRect(d.x - 12, d.y - 22, 24, 22, 3);
+        g.fill({ color: 0x1b242f });
+        g.stroke({ color: d.completed ? 0x4b5c6e : 0xf4c97a, width: 1.4, alpha: d.completed ? 0.5 : 0.85 });
+        g.moveTo(d.x + 6, d.y - 22);
+        g.lineTo(d.x + 10, d.y - 52);
+        g.stroke({ color: 0x62758a, width: 1.6 });
+        g.circle(d.x - 3, d.y - 11, 2.4);
+        g.fill({ color: d.completed ? 0x4b5c6e : 0xf4c97a, alpha: d.completed ? 0.45 : 0.9 });
+      }
+    }
+
     // === VFX ADITIVOS ===
     const v = this.vfxGfx;
     v.clear();
+
+    // Ondas de sinal âmbar dos diálogos ativos (ex.: Rádio na Neblina)
+    if (dialogues) {
+      for (const d of dialogues) {
+        const tx = d.x + 10;
+        const ty = d.y - 52;
+        if (!d.completed) {
+          const wave = (time * 0.85) % 1;
+          v.circle(tx, ty, 3.2);
+          v.fill({ color: 0xf6c453, alpha: 0.9 });
+          v.circle(tx, ty, 5 + wave * 28);
+          v.stroke({ color: 0xf4c97a, width: 1.6, alpha: (1 - wave) * 0.55 });
+        } else {
+          v.circle(tx, ty, 2.2);
+          v.fill({ color: 0x6f8296, alpha: 0.35 });
+        }
+      }
+    }
 
     if (player.aimingBolt && aimPreview) {
       const hand = player.handPosition;

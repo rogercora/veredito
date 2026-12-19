@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import type { DialogueChoiceDef, DialogueSceneDef } from './engine/MoralitySystem';
 import { LEVEL_1_1 } from './levels/act1/level_1_1';
 import { mobileBridge } from './mobile/MobileBridge';
 import { GameEngine } from './render/GameEngine';
+import { DialogueBox } from './ui/DialogueBox';
 import { HUD, type JournalItem, type MemoryModalData } from './ui/HUD';
 import { Letterbox } from './ui/Letterbox';
 import { TitleScreen } from './ui/TitleScreen';
@@ -21,6 +23,8 @@ export default function App() {
   const [journal, setJournal] = useState<JournalItem[]>([]);
   const [latestToast, setLatestToast] = useState<JournalItem | null>(null);
   const [memoryModal, setMemoryModal] = useState<MemoryModalData | null>(null);
+  const [activeDialogue, setActiveDialogue] = useState<DialogueSceneDef | null>(null);
+  const [moralitySummary, setMoralitySummary] = useState('O Guardião observa em equilíbrio');
   const [journalOpen, setJournalOpen] = useState(false);
   const [paused, setPaused] = useState(false);
   const [levelCompleted, setLevelCompleted] = useState(false);
@@ -85,6 +89,19 @@ export default function App() {
       engine.setPaused(true);
     });
 
+    const offDialogueOpen = engine.events.on('dialogue:open', ({ scene }) => {
+      setActiveDialogue(scene);
+      engine.setPaused(true);
+    });
+
+    const offDialogueClose = engine.events.on('dialogue:close', () => {
+      setActiveDialogue(null);
+    });
+
+    const offMorality = engine.events.on('morality:update', ({ summary }) => {
+      setMoralitySummary(summary);
+    });
+
     void engine.mount(host).then(() => {
       engine.setPaused(true);
     });
@@ -99,6 +116,9 @@ export default function App() {
       offShard();
       offPrompt();
       offComplete();
+      offDialogueOpen();
+      offDialogueClose();
+      offMorality();
       engine.destroy();
       engineRef.current = null;
     };
@@ -106,13 +126,13 @@ export default function App() {
 
   const handleCloseMemory = () => {
     setMemoryModal(null);
-    engineRef.current?.setPaused(paused || journalOpen);
+    engineRef.current?.setPaused(paused || journalOpen || !!activeDialogue);
   };
 
   const handleToggleJournal = () => {
     setJournalOpen((prev) => {
       const next = !prev;
-      engineRef.current?.setPaused(next || paused || !!memoryModal);
+      engineRef.current?.setPaused(next || paused || !!memoryModal || !!activeDialogue);
       return next;
     });
   };
@@ -120,9 +140,18 @@ export default function App() {
   const handleTogglePause = () => {
     setPaused((prev) => {
       const next = !prev;
-      engineRef.current?.setPaused(next || journalOpen || !!memoryModal);
+      engineRef.current?.setPaused(next || journalOpen || !!memoryModal || !!activeDialogue);
       return next;
     });
+  };
+
+  const handleDialogueChoose = (choice: DialogueChoiceDef) => {
+    engineRef.current?.resolveDialogueChoice(choice);
+  };
+
+  const handleDialogueComplete = () => {
+    setActiveDialogue(null);
+    engineRef.current?.closeDialogue();
   };
 
   const handleRestart = () => {
@@ -130,6 +159,8 @@ export default function App() {
     setLevelCompleted(false);
     setJournalOpen(false);
     setMemoryModal(null);
+    setActiveDialogue(null);
+    setMoralitySummary('O Guardião observa em equilíbrio');
     setJournal([]);
     setLatestToast(null);
     setShardsFound(0);
@@ -155,7 +186,7 @@ export default function App() {
       {started && <Letterbox amount={letterbox} />}
 
       {/* Controles 100% Mobile (paisagem) */}
-      {started && engineReady && showTouchControls && !paused && !journalOpen && !memoryModal && !levelCompleted && engineRef.current && (
+      {started && engineReady && showTouchControls && !paused && !journalOpen && !memoryModal && !activeDialogue && !levelCompleted && engineRef.current && (
         <TouchOverlay
           input={engineRef.current.input}
           hasInteractPrompt={!!prompt}
@@ -163,8 +194,17 @@ export default function App() {
         />
       )}
 
+      {/* Caixa de Diálogo Minimalista & Escolhas Morais (T1.1) */}
+      {started && activeDialogue && !paused && !journalOpen && !memoryModal && (
+        <DialogueBox
+          scene={activeDialogue}
+          onChoose={handleDialogueChoose}
+          onComplete={handleDialogueComplete}
+        />
+      )}
+
       {/* Prompt discreto no desktop quando controles touch estiverem ocultos */}
-      {started && !showTouchControls && prompt && !memoryModal && !paused && (
+      {started && !showTouchControls && prompt && !memoryModal && !activeDialogue && !paused && (
         <div className="pointer-events-none fixed bottom-24 left-1/2 z-30 -translate-x-1/2">
           <div className="hud-glass flex items-center gap-2 rounded-full px-4 py-1.5 text-xs tracking-[0.16em] text-cyan-100 uppercase">
             <span className="rounded bg-cyan-200/20 px-1.5 py-0.5 text-[10px] font-semibold">
@@ -184,6 +224,7 @@ export default function App() {
         showBanner={showBanner}
         journal={journal}
         latestToast={latestToast}
+        moralitySummary={moralitySummary}
         memoryModal={memoryModal}
         onCloseMemory={handleCloseMemory}
         journalOpen={journalOpen}

@@ -34,7 +34,7 @@ SOFTWARE.
 
 ## 2. Arte, Áudio, Personagens e Narrativa (`public/assets/`, `public/veredito.html` e documentos de design/história) — CC BY-NC-SA 4.0
 
-Aplica-se a todos os recursos criativos, incluindo ilustrações, sprites, cenários, áudio, nomes e conceitos de personagens (Guardião, Lina, Jonas, Clara & Tomás), diálogos, roteiro e documentos de design presentes em `public/assets/`, `public/veredito.html`, `GAME_DESIGN_AND_ARCHITECTURE.md`, `PLANO_MESTRE_VEREDITO_MOBILE.md`, `VISAO_PREMIADA_E_DESAFIOS_2026.md` e demais arquivos criativos.
+Aplica-se a todos os recursos criativos, incluindo ilustrações, sprites, cenários, áudio, nomes e conceitos de personagens (Guardião, Lina, Jonas, Clara & Tomás), diálogos, roteiro e documentos de design presentes em `public/assets/`, `public/veredito.html`, `docs/GAME_DESIGN_AND_ARCHITECTURE.md`, `docs/PLANO_MESTRE_VEREDITO_MOBILE.md`, `docs/VISAO_PREMIADA_E_DESAFIOS_2026.md` e demais arquivos criativos.
 
 Esses materiais são disponibilizados sob a licença **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)**:
 
@@ -45,3 +45,4 @@ Esses materiais são disponibilizados sob a licença **Creative Commons Attribut
 ---
 
 > Em resumo: fique à vontade para estudar a engine em TypeScript/PixiJS v8, aprender com a arquitetura, enviar melhorias e trocar ideias com a comunidade — apenas respeite a obra criativa original.
+

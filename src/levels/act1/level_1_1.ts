@@ -170,6 +170,61 @@ export const LEVEL_1_1: LevelDefinition = {
     },
   ],
 
+  dialogues: [
+    {
+      id: 'dlg_1_1_radio',
+      x: 1320,
+      y: 575,
+      radius: 78,
+      promptLabel: 'Ouvir Rádio',
+      scene: {
+        id: 'scene_1_1_radio',
+        speaker: 'Rádio na Neblina',
+        lines: [
+          '“...alguém na frequência? A lanterna do abrigo falhou. Se sobrou qualquer carga por aí...”',
+        ],
+        choices: [
+          {
+            id: 'radio_care',
+            label: 'Enviar um pulso de energia pelo transmissor',
+            axis: 'care',
+            guardianMood: 'warm',
+            journalTitle: 'Sinal na Neblina',
+            journalQuote: 'Dividiu a pouca luz que tinha com uma voz sem rosto na névoa.',
+            responseLine:
+              'O chiado cede lugar a um suspiro de alívio. A luz do Guardião aquece ao seu redor.',
+            flagKey: 'radio_1_1',
+            flagValue: 'answered',
+          },
+          {
+            id: 'radio_courage',
+            label: 'Responder no rádio: “Segurem firme, estou indo até aí”',
+            axis: 'courage',
+            guardianMood: 'courage',
+            journalTitle: 'Promessa nas Cinzas',
+            journalQuote: 'Prometeu presença em um mundo onde ninguém promete amanhã.',
+            responseLine:
+              'Um breve silêncio — depois um “obrigado” quase inaudível antes da estática voltar.',
+            flagKey: 'radio_1_1',
+            flagValue: 'promised',
+          },
+          {
+            id: 'radio_selfish',
+            label: 'Desligar o transmissor e guardar a carga',
+            axis: 'selfish',
+            guardianMood: 'recoil',
+            journalTitle: 'Silêncio Calculado',
+            journalQuote: 'O silêncio também é uma resposta. O Guardião recuou alguns passos.',
+            responseLine:
+              'A luz âmbar do aparelho se apaga. O Guardião flutua mais distante atrás de você.',
+            flagKey: 'radio_1_1',
+            flagValue: 'ignored',
+          },
+        ],
+      },
+    },
+  ],
+
   exit: {
     x: 4040,
     y: 575,
